@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Joker's Jewels Bono</title>
+<style>
+  body {
+    margin: 0;
+    background-color: black;
+    font-family: Arial, sans-serif;
+    color: white;
+    overflow-x: hidden;
+  }
+  .offer-tag {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background-color: #ff1a1a;
+    padding: 8px 20px;
+    border-radius: 30px;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    z-index: 1000;
+    transform: rotate(10deg);
+    box-shadow: 0 0 10px #ff1a1a;
+  }
+  .container {
+    text-align: center;
+    max-width: 450px;
+    margin: 100px auto;
+    padding: 20px;
+  }
+  .logo {
+    display: block;
+    margin: 0 auto 20px auto;
+    width: 150px;
+  }
+  .title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #f3b917;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px #f3b917;
+  }
+  .subtitle {
+    font-size: 24px;
+    font-weight: bold;
+    color: #f3b917;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px #f3b917;
+  }
+  .highlight-text {
+    font-size: 19px;
+    font-weight: 700;
+    color: #05db7c;
+    text-shadow: 0 0 5px #05db7c;
+    margin-bottom: 15px;
+  }
+  .instruction {
+    font-size: 16px;
+    margin: 25px 0 15px 0;
+    font-weight: 600;
+  }
+  .form-box {
+    background: rgba(255 255 255 / 0.05);
+    padding: 20px 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #05db7c88;
+  }
+  label {
+    display: block;
+    margin: 12px auto;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .radio-group {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 15px;
+  }
+  input[type="radio"] {
+    transform: scale(1.3);
+    margin-right: 8px;
+    cursor: pointer;
+    vertical-align: middle;
+  }
+  .checkbox-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  input[type="checkbox"] {
+    transform: scale(1.3);
+    margin-right: 10px;
+    cursor: pointer;
+    vertical-align: middle;
+  }
+  button {
+    background-color: #05db7c;
+    color: black;
+    border: none;
+    border-radius: 25px;
+    font-weight: 700;
+    font-size: 18px;
+    padding: 14px 45px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+  }
+  button:disabled {
+    background-color: #08a85e88;
+    cursor: not-allowed;
+  }
+  button:hover:not(:disabled) {
+    background-color: #03b868;
+  }
+  .footer-text {
+    margin-top: 15px;
+    color: #aaa;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="offer-tag">¡OFERTA POR TIEMPO LIMITADO!</div>
+
+<div class="container">
+  <!-- Logo image from the image provided, you can replace with your own -->
+  <img class="logo" src="https://i.imgur.com/Y1Vw2Cy.png" alt="Joker's Jewels logo" />
+  
+  <div class="title">¡BONO +30% EN TU DEPOSITO!</div>
+  <div class="subtitle">¡SOLO POR HOY!</div>
+  
+  <div class="highlight-text">PAGOS EN EL ACTO</div>
+  <div class="highlight-text">CARGAS SIN LÍMITES</div>
+  <div class="highlight-text">BONOS NUEVOS TODOS LOS DIAS</div>
+  
+  <div class="instruction">Escribinos para reclamar tu bono</div>
+  
+  <form class="form-box" id="bonusForm">
+    <div class="instruction">Elegí lo que te interesa y confirmá que sos +18</div>
+    <div class="radio-group">
+      <label><input type="radio" name="interest" value="casino" /> Casino</label>
+      <label><input type="radio" name="interest" value="slots" /> Slots</label>
+    </div>
+    <div class="checkbox-container">
+      <input type="checkbox" id="ageConfirm" />
+      <label for="ageConfirm" style="margin: 0;">Soy mayor de 18 años</label>
+    </div>
+    <button type="submit" disabled>Continuar</button>
+  </form>
+
+  <div class="footer-text">Juego para mayores de 18. Jugar con responsabilidad.</div>
+</div>
+
+<script>
+  const form = document.getElementById('bonusForm');
+  const ageConfirmCheckbox = document.getElementById('ageConfirm');
+  const radioButtons = document.querySelectorAll('input[name="interest"]');
+  const submitButton = form.querySelector('button');
+
+  function updateButtonState() {
+    const radioChecked = Array.from(radioButtons).some(rb => rb.checked);
+    submitButton.disabled = !(radioChecked && ageConfirmCheckbox.checked);
+  }
+
+  // Attach listeners
+  ageConfirmCheckbox.addEventListener('change', updateButtonState);
+  radioButtons.forEach(rb => rb.addEventListener('change', updateButtonState));
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (submitButton.disabled) return;
+
+    const selectedInterest = Array.from(radioButtons).find(rb => rb.checked).value;
+    alert(Has seleccionado "${selectedInterest.charAt(0).toUpperCase() + selectedInterest.slice(1)}".\nGracias por confirmar que eres mayor de 18 años.\nTu bono será reclamado.);
+    // Here you can add the form submission or messaging logic, e.g. send to server or open chat window
+  });
+</script>
+
+</body>
+</html>
